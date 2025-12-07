@@ -421,6 +421,11 @@ impl<T: SimpleVal, const N: usize> FixOram<T, N> {
             self.stash.num_bytes() as f64 / (1024 * 1024) as f64
         );
     }
+
+    pub fn total_bytes(&self) -> usize {
+        // Tree storage + stash storage
+        self.tree.total_size() * std::mem::size_of::<Page<T, N>>() + self.stash.num_bytes()
+    }
     // pub fn print_state(&self) {
     //     for i in 0..self.stash.size {
     //         let kvs = &self.stash.stash[i].kvs;

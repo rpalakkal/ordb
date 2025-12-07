@@ -336,6 +336,13 @@ impl<V: SimpleVal, const BKT_SIZE: usize, const BKT_PER_PAGE: usize>
         println!("Full bkt stash size: {}", self.full_bkt_stash.len());
     }
 
+    pub fn total_bytes(&self) -> usize {
+        // Two RecOram tables + HashMap stash
+        let table_bytes: usize = self.tables.iter().map(|t| t.total_bytes()).sum();
+        let stash_bytes = self.full_bkt_stash.len() * (std::mem::size_of::<[usize; 2]>() + std::mem::size_of::<V>());
+        table_bytes + stash_bytes
+    }
+
     // pub fn print_state(&mut self) {
     //     for i in 0..2 {
     //         println!("Table {}", i);

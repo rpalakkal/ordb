@@ -32,4 +32,8 @@ impl ObliviousDB {
     pub fn print_meta_state(&self) {
         self.flexomap.lock().unwrap().print_meta_state();
     }
+
+    pub fn total_bytes(&self) -> usize {
+        self.flexomap.lock().unwrap().total_bytes()
+    }
 }

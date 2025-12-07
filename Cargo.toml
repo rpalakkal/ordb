@@ -22,3 +22,7 @@ criterion = "0.5.1"
 [[bench]]
 name = "db_bench"
 harness = false
+
+[[bin]]
+name = "size_benchmark"
+path = "src/bin/size_benchmark.rs"

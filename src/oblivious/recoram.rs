@@ -184,6 +184,15 @@ impl<const N: usize, const B: usize> RecOramPosMap<N, B> {
             self.base_level_pos.len() as f64 * 9.0 / 1024.0 / 1024.0
         );
     }
+
+    pub fn total_bytes(&self) -> usize {
+        // base_level_pos: Vec<usize> = 8 bytes per entry
+        // base_level_versions: Vec<u8> = 1 byte per entry
+        // ext_levels: each FixOram contributes its own size
+        let base_bytes = self.base_level_pos.len() * 9; // 8 + 1 bytes per entry
+        let ext_bytes: usize = self.ext_levels.iter().map(|f| f.total_bytes()).sum();
+        base_bytes + ext_bytes
+    }
 }
 
 pub struct RecOram<T: SimpleVal, const N: usize> {
@@ -266,6 +275,10 @@ impl<T: SimpleVal, const N: usize> RecOram<T, N> {
         println!("RecOram meta state:");
         self.pos_map.print_meta_state();
         self.val_ram.print_meta_state();
+    }
+
+    pub fn total_bytes(&self) -> usize {
+        self.pos_map.total_bytes() + self.val_ram.total_bytes()
     }
 }
 

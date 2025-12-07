@@ -73,6 +73,10 @@ impl FlexOmap {
         self.flexoram.print_meta_state();
     }
 
+    pub fn total_bytes(&self) -> usize {
+        self.pos_map.total_bytes() + self.flexoram.total_bytes()
+    }
+
     // pub fn print_state(&mut self) {
     //     println!("FlexOmap state:");
     //     self.pos_map.print_state();
